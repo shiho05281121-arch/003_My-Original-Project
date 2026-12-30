@@ -1,5 +1,5 @@
 (() => {
-  const recipes = window.RECIPES;
+  const recipes = window.RecipeStore.all();
   const $ = (id) => document.getElementById(id);
 
   // 料理写真と料理名のカード。クリックで詳細ページへ移動する。
@@ -18,14 +18,38 @@
     return li;
   }
 
-  // --- ランダムで3件表示（Fisher–Yates） ---
-  const shuffled = [...recipes];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  // --- ランダムで3件表示 ---
+  // 選び直すのは、ページの更新と、ブラウザ（タブ）を開き直したときだけ。
+  // 詳細ページなどから戻ったときは、同じ3件を同じ順で表示する。
+  const FEATURED_KEY = 'recipe-app.featured';
+
+  function pickRandom() { // Fisher–Yates
+    const list = [...recipes];
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list.slice(0, 3);
   }
+
+  function featuredRecipes() {
+    const reloaded = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+    try {
+      if (!reloaded) {
+        const ids = JSON.parse(sessionStorage.getItem(FEATURED_KEY)) ?? [];
+        const kept = ids.map((id) => recipes.find((r) => r.id === id)).filter(Boolean);
+        if (kept.length === 3) return kept;
+      }
+      const picked = pickRandom();
+      sessionStorage.setItem(FEATURED_KEY, JSON.stringify(picked.map((r) => r.id)));
+      return picked;
+    } catch {
+      return pickRandom(); // 保存が使えない環境では毎回選ぶ
+    }
+  }
+
   const featured = $('featured');
-  featured.append(...shuffled.slice(0, 3).map(card));
+  featured.append(...featuredRecipes().map(card));
 
   // スマートフォン用のスライド位置表示
   const slides = [...featured.children];

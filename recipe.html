@@ -12,21 +12,27 @@
   </header>
 
   <main class="detail">
+    <p id="registered" class="notice" role="status" hidden>レシピを登録しました。</p>
     <article id="recipe" hidden>
       <img id="photo" class="detail-photo" alt="">
       <p id="credit" class="credit"></p>
       <h1 id="name"></h1>
       <ul id="tags" class="tags"></ul>
-      <h2>材料</h2>
-      <dl id="ingredients" class="ingredients"></dl>
-      <h2>作り方</h2>
-      <ol id="steps" class="steps"></ol>
+      <section id="ingredients-section">
+        <h2>材料</h2>
+        <dl id="ingredients" class="ingredients"></dl>
+      </section>
+      <section id="steps-section">
+        <h2>作り方</h2>
+        <ol id="steps" class="steps"></ol>
+      </section>
     </article>
     <p id="not-found" hidden>レシピが見つかりませんでした。</p>
     <p><a href="index.html">← トップページへ戻る</a></p>
   </main>
 
   <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
   <script src="js/recipe.js"></script>
 </body>
 </html>
