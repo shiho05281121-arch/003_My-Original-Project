@@ -35,12 +35,20 @@
     return li;
   }
 
-  // お気に入りのレシピをカテゴリに追加する欄（まだ入っていないカテゴリから選ぶ）
+  // お気に入りのレシピをカテゴリに追加する欄（1つのレシピを複数のカテゴリに追加できる）
   function adder(recipe, categories) {
     const form = el('form', { className: 'add-to-category' });
     const select = el('select');
     select.setAttribute('aria-label', `${recipe.name}を追加するカテゴリ`);
-    select.append(new Option('カテゴリを選ぶ', ''), ...categories.map((c) => new Option(c.name, c.id)));
+    // 追加済みのカテゴリは、分かるように表示して選べなくする
+    const added = (c) => c.recipes.includes(recipe.id);
+    let placeholder = categories.every(added) ? 'すべてのカテゴリに追加済み' : 'カテゴリを選ぶ';
+    if (!categories.length) placeholder = '先にカテゴリを作成してください';
+    select.append(new Option(placeholder, ''), ...categories.map((c) => {
+      const option = new Option(added(c) ? `${c.name}（追加済み）` : c.name, c.id);
+      option.disabled = added(c);
+      return option;
+    }));
     form.append(select, el('button', { type: 'submit', className: 'box small', textContent: '追加' }));
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -78,9 +86,8 @@
     $('favorites').replaceChildren(...liked.map((r) => {
       const li = card(r, 'お気に入りから外す', `${r.name}をお気に入りから外す`,
         () => save(() => window.MyStore.setFavorite(r.id, false), `「${r.name}」をお気に入りから外しました。`));
-      const candidates = categories.filter((c) => !c.recipes.includes(r.id));
-      // 写真と料理名のすぐ下に置く。追加できるカテゴリがなければ出さない
-      if (candidates.length) li.firstElementChild.after(adder(r, candidates));
+      // 写真と料理名のすぐ下に置く。カテゴリの有無や追加後も、常に表示する
+      li.firstElementChild.after(adder(r, categories));
       return li;
     }));
     $('no-favorites').hidden = liked.length > 0;
