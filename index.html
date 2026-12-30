@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>アプリ名（仮）｜かんたんレシピ管理</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">アプリ名（仮）</h1>
+    <nav class="header-nav">
+      <button type="button" class="box" data-soon="設定">設定</button>
+      <button type="button" class="box" data-soon="ログイン">ログイン</button>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-label="おすすめの料理">
+      <ul id="featured" class="featured"></ul>
+      <div id="dots" class="dots"></div>
+    </section>
+
+    <div class="menu">
+      <form id="search-form" class="search" role="search">
+        <input id="keyword" type="search" placeholder="料理名・材料で検索" aria-label="料理名・材料で検索">
+        <button type="submit">検索</button>
+      </form>
+
+      <button type="button" id="filter-toggle" class="box" aria-expanded="false" aria-controls="filters">条件で検索を絞る</button>
+      <div id="filters" class="filters" hidden>
+        <fieldset data-key="type"><legend>種類</legend></fieldset>
+        <fieldset data-key="genre"><legend>ジャンル</legend></fieldset>
+        <fieldset data-key="level"><legend>難しさ</legend></fieldset>
+        <button type="button" id="filter-clear" class="link">条件をクリア</button>
+      </div>
+
+      <button type="button" class="box" data-soon="レシピの登録">レシピの登録</button>
+      <button type="button" class="box" data-soon="レシピの編集・削除">レシピの編集・削除</button>
+      <button type="button" class="box" data-soon="マイページ">マイページ</button>
+    </div>
+
+    <section id="results" class="results" hidden>
+      <h2 id="results-title" aria-live="polite"></h2>
+      <ul id="results-list" class="grid"></ul>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/top.js"></script>
+</body>
+</html>

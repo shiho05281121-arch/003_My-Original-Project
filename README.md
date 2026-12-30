@@ -1,0 +1,53 @@
+# かんたんレシピ管理アプリ（アプリ名は仮）
+
+料理が苦手な方でも気軽に使えることを目指した、レシピ管理アプリです。
+ポートフォリオ用の作品で、依頼元の「株式会社グリーンテーブル」は架空の会社です。
+
+## 現在できること
+- ランダムに選ばれた料理3件を写真と料理名で表示（スマートフォンはスライド、パソコンは横並び）
+- 写真を選んでレシピ詳細（材料・分量・作り方）を表示
+- 料理名・材料名でのキーワード検索
+- 種類（食事／スイーツ）・ジャンル・難しさでの絞り込み
+
+レシピはサンプルデータです。ログイン、設定、レシピの登録・編集・削除、お気に入り、マイページは未実装で、トップページのボタンを押すと「準備中」と表示されます。
+
+## 使い方
+インストールもビルドも不要です。[index.html](index.html) をブラウザで開いてください。
+
+## 使用技術
+HTML / CSS / JavaScript（外部ライブラリなし）
+
+## 工夫した点
+- 料理の写真が主役になるよう、背景は淡いベージュ、文字はテラコッタと茶色に抑えた配色
+- スライドはCSSのスクロールスナップで実装し、指の操作に自然に追従
+- 画面幅768pxを境にスマートフォンとパソコンのレイアウトを切り替え
+
+## フォルダ構成
+```
+├── index.html          トップページ
+├── recipe.html         レシピ詳細ページ
+├── css/style.css       デザイン
+├── js/data.js          サンプルレシピ
+├── js/top.js           トップページの動作
+├── js/recipe.js        詳細ページの動作
+├── images/             料理写真
+└── docs/requirements.md  要件定義書
+```
+
+## ドキュメント
+- [要件定義書](docs/requirements.md)
+
+## 写真のクレジット
+サンプル写真は Wikimedia Commons のものを使用しています（画面上では一部をトリミングして表示）。サンプルのレシピ内容は写真の投稿者とは関係ありません。
+
+| 料理 | 作者 | ライセンス | 出典 |
+|---|---|---|---|
+| 肉じゃが | Yumi Kimura | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [写真](https://commons.wikimedia.org/wiki/File:Braised_pork_and_potatoes_(3089327692).jpg) |
+| オムライス | Kanesue | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [写真](https://commons.wikimedia.org/wiki/File:Omurice_by_Taimeiken.jpg) |
+| 味噌汁 | Douglas Perkins | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [写真](https://commons.wikimedia.org/wiki/File:Miso_soup_overhead.jpg) |
+| 焼き餃子 | nakashi | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [写真](https://commons.wikimedia.org/wiki/File:Gyoza_(52769973678).jpg) |
+| 麻婆豆腐 | Guilhem Vellut | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [写真](https://commons.wikimedia.org/wiki/File:Mapo_Tofu_@_For%C3%AAt_de_Bambous_@_Geneva_(49425279786).jpg) |
+| カルボナーラ | Gerda Arendt | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [写真](https://commons.wikimedia.org/wiki/File:Kesselbach,_Spaghetti_alla_carbonara.jpg) |
+| チャーハン | JIP | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [写真](https://commons.wikimedia.org/wiki/File:Fried_rice_at_restaurant_Long_Wall.jpg) |
+| カスタードプリン | Oleg Yunakov | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [写真](https://commons.wikimedia.org/wiki/File:Cr%C3%A8me_Caramel.jpg) |
+| クレープ | Auctor quaerendae | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [写真](https://commons.wikimedia.org/wiki/File:020260403_Zest_for_Rebellion.jpg) |

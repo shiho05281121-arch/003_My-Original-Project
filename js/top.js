@@ -1,0 +1,117 @@
+(() => {
+  const recipes = window.RECIPES;
+  const $ = (id) => document.getElementById(id);
+
+  // 料理写真と料理名のカード。クリックで詳細ページへ移動する。
+  function card(recipe) {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.className = 'card';
+    a.href = `recipe.html?id=${encodeURIComponent(recipe.id)}`;
+    const img = document.createElement('img');
+    img.src = recipe.photo;
+    img.alt = ''; // 料理名が直後にあるため読み上げは省略
+    const name = document.createElement('span');
+    name.textContent = recipe.name;
+    a.append(img, name);
+    li.append(a);
+    return li;
+  }
+
+  // --- ランダムで3件表示（Fisher–Yates） ---
+  const shuffled = [...recipes];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  const featured = $('featured');
+  featured.append(...shuffled.slice(0, 3).map(card));
+
+  // スマートフォン用のスライド位置表示
+  const slides = [...featured.children];
+  const dots = slides.map((slide, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', `${i + 1}枚目の写真を表示`);
+    dot.addEventListener('click', () => {
+      featured.scrollTo({ left: slide.offsetLeft - slides[0].offsetLeft, behavior: 'smooth' });
+    });
+    $('dots').append(dot);
+    return dot;
+  });
+  function updateDots() {
+    const current = Math.round(featured.scrollLeft / featured.clientWidth);
+    dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
+  }
+  featured.addEventListener('scroll', updateDots, { passive: true });
+  updateDots();
+
+  // --- 検索と絞り込み ---
+  const options = {
+    type: ['食事', 'スイーツ'],
+    genre: ['和食', '洋食', '中華'],
+    level: ['初級', '中級', '上級'],
+  };
+  document.querySelectorAll('#filters fieldset').forEach((fieldset) => {
+    for (const value of options[fieldset.dataset.key]) {
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.value = value;
+      const text = document.createElement('span');
+      text.textContent = value;
+      label.append(input, text);
+      fieldset.append(label);
+    }
+  });
+
+  // 同じ項目内はどれか一致（OR）、項目どうしは全て一致（AND）
+  function search() {
+    const words = $('keyword').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const selected = [...document.querySelectorAll('#filters fieldset')]
+      .map((f) => [f.dataset.key, [...f.querySelectorAll('input:checked')].map((i) => i.value)])
+      .filter(([, values]) => values.length);
+
+    const active = words.length > 0 || selected.length > 0;
+    $('results').hidden = !active;
+    if (!active) return;
+
+    const hits = recipes.filter((r) => {
+      const text = [r.name, ...r.ingredients.map(([n]) => n)].join(' ').toLowerCase();
+      return words.every((w) => text.includes(w))
+        && selected.every(([key, values]) => values.includes(r[key]));
+    });
+    $('results-title').textContent = hits.length
+      ? `検索結果 ${hits.length}件`
+      : '条件に合うレシピがありません';
+    $('results-list').replaceChildren(...hits.map(card));
+  }
+
+  $('search-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    search();
+    if (!$('results').hidden) $('results').scrollIntoView({ behavior: 'smooth' });
+  });
+  $('keyword').addEventListener('input', (e) => { if (!e.target.value) search(); });
+  $('filters').addEventListener('change', search);
+  $('filter-clear').addEventListener('click', () => {
+    document.querySelectorAll('#filters input').forEach((i) => { i.checked = false; });
+    search();
+  });
+  $('filter-toggle').addEventListener('click', (e) => {
+    const open = $('filters').hidden;
+    $('filters').hidden = !open;
+    e.currentTarget.setAttribute('aria-expanded', String(open));
+  });
+
+  // --- 未実装の機能 ---
+  let timer;
+  document.querySelectorAll('[data-soon]').forEach((button) => {
+    button.addEventListener('click', () => {
+      $('toast').textContent = `「${button.dataset.soon}」は準備中です`;
+      $('toast').classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(() => $('toast').classList.remove('show'), 2500);
+    });
+  });
+})();
