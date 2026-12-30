@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>設定｜アプリ名（仮）</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="index.html">アプリ名（仮）</a>
+  </header>
+
+  <main class="detail">
+    <h1>設定</h1>
+    <p id="message" class="notice" role="status" hidden></p>
+
+    <section>
+      <h2>表示名</h2>
+      <p>マイページの見出しに表示されます。空欄で保存すると、表示名を消します。</p>
+      <form id="name-form" class="category-form">
+        <input id="display-name" type="text" maxlength="20" placeholder="例：みどり" aria-label="表示名">
+        <button type="submit">保存</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>ログイン</h2>
+      <p id="login-state"></p>
+      <p>体験用のため、パスワードは不要です。ログインすると、仮のレシピが最初の状態に戻ります。</p>
+      <button type="button" id="login" class="box favorite"></button>
+    </section>
+
+    <p><a href="index.html">← トップページへ戻る</a></p>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

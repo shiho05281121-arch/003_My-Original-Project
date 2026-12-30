@@ -77,6 +77,8 @@
   }
 
   function render() {
+    const userName = window.Auth.name();
+    $('title').textContent = userName ? `${userName}さんのマイページ` : 'マイページ';
     const { favorites, categories } = window.MyStore.load();
     const recipes = window.RecipeStore.all();
     // 削除されたレシピは表示しない

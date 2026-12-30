@@ -137,16 +137,8 @@
     timer = setTimeout(() => $('toast').classList.remove('show'), 2500);
   }
 
-  // --- 体験用のログイン（認証はしない。本物のログインはデータベース導入時に作る） ---
-  const LOGIN_KEY = 'recipe-app.loggedIn';
-  const loggedIn = () => {
-    try {
-      return localStorage.getItem(LOGIN_KEY) === '1';
-    } catch {
-      return false;
-    }
-  };
-  const showLogin = () => { $('login').textContent = loggedIn() ? 'ログアウト' : 'ログイン'; };
+  // --- 体験用のログイン（処理は auth.js） ---
+  const showLogin = () => { $('login').textContent = window.Auth.loggedIn() ? 'ログアウト' : 'ログイン'; };
 
   // 表示中の写真と料理名を更新する（選ばれた3件は変えない）
   function refresh() {
@@ -163,12 +155,11 @@
 
   $('login').addEventListener('click', () => {
     try {
-      if (loggedIn()) {
-        localStorage.removeItem(LOGIN_KEY);
+      if (window.Auth.loggedIn()) {
+        window.Auth.logout();
         toast('ログアウトしました');
       } else {
-        window.RecipeStore.resetDemo(); // ログインすると仮のレシピが元に戻る
-        localStorage.setItem(LOGIN_KEY, '1');
+        window.Auth.login();
         refresh();
         toast('ログインしました（体験用）。仮のレシピを元に戻しました');
       }
@@ -179,9 +170,4 @@
   });
   showLogin();
   window.addEventListener('pageshow', showLogin);
-
-  // --- 未実装の機能 ---
-  document.querySelectorAll('[data-soon]').forEach((button) => {
-    button.addEventListener('click', () => toast(`「${button.dataset.soon}」は準備中です`));
-  });
 })();
