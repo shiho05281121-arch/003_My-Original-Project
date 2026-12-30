@@ -1,5 +1,5 @@
 (() => {
-  let recipes = window.RecipeStore.all();
+  const recipes = window.RecipeStore.all();
   const $ = (id) => document.getElementById(id);
 
   // 料理写真と料理名のカード。クリックで詳細ページへ移動する。
@@ -140,31 +140,17 @@
   // --- 体験用のログイン（処理は auth.js） ---
   const showLogin = () => { $('login').textContent = window.Auth.loggedIn() ? 'ログアウト' : 'ログイン'; };
 
-  // 表示中の写真と料理名を更新する（選ばれた3件は変えない）
-  function refresh() {
-    recipes = window.RecipeStore.all();
-    featured.querySelectorAll('a').forEach((a) => {
-      const id = new URL(a.href).searchParams.get('id');
-      const recipe = recipes.find((r) => r.id === id);
-      if (!recipe) return;
-      a.querySelector('img').src = recipe.photo;
-      a.querySelector('span').textContent = recipe.name;
-    });
-    search();
-  }
-
+  // ログインはログインページで行い、ログアウトはここで行う
   $('login').addEventListener('click', () => {
+    if (!window.Auth.loggedIn()) {
+      location.href = 'login.html';
+      return;
+    }
     try {
-      if (window.Auth.loggedIn()) {
-        window.Auth.logout();
-        toast('ログアウトしました');
-      } else {
-        window.Auth.login();
-        refresh();
-        toast('ログインしました（体験用）。仮のレシピを元に戻しました');
-      }
+      window.Auth.logout();
+      toast('ログアウトしました');
     } catch {
-      toast('ブラウザの保存が許可されていないため、ログインできません');
+      toast('ログアウトできませんでした');
     }
     showLogin();
   });

@@ -162,7 +162,7 @@ a.box { display: flex; align-items: center; justify-content: center; text-decora
 /* レシピ登録 */
 .form .field { margin: 0 0 24px; padding: 0; border: 0; min-width: 0; }
 .form legend, .form .field > label { display: block; margin-bottom: 6px; padding: 0; font-weight: bold; }
-.form input[type="text"], .rows input, .rows textarea {
+.form input[type="text"], .form input[type="email"], .form input[type="password"], .rows input, .rows textarea {
   width: 100%;
   min-height: 44px;
   padding: 8px 12px;
@@ -224,6 +224,14 @@ ol.rows { list-style: decimal; padding-left: 1.4em; }
 .add-to-category select { flex: 1; min-width: 0; min-height: 40px; padding: 0 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; font: inherit; color: inherit; }
 .box.small { min-height: 40px; padding: 0 12px; border-radius: 10px; }
 .grid .link { display: block; margin: 4px auto 0; min-height: 36px; }
+
+/* ログイン */
+.login { max-width: 440px; }
+.login .notice { margin-bottom: 16px; }
+.login .notice p { margin: 4px 0; }
+.login-options { margin: -8px 0 16px; padding: 0; }
+.login-options label, .login-options .link { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer; }
+.login-options input { width: 18px; height: 18px; accent-color: var(--accent); }
 
 /* パソコン: 写真を中央に3枚並べる */
 @media (min-width: 768px) {

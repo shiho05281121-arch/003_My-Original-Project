@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ログイン｜アプリ名（仮）</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="index.html">アプリ名（仮）</a>
+  </header>
+
+  <main class="detail login">
+    <h1>ログイン</h1>
+    <div class="notice">
+      <p>体験用のログインです。次の仮のアカウントを入力してください。<br>実際に使っているパスワードは入力しないでください。</p>
+      <p>メールアドレス：demo@example.com<br>パスワード：recipe123</p>
+    </div>
+
+    <form id="login-form" class="form" novalidate>
+      <div class="field">
+        <label for="email">メールアドレス</label>
+        <input id="email" type="email" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="password">パスワード</label>
+        <input id="password" type="password" autocomplete="off">
+      </div>
+
+      <ul class="login-options">
+        <li><label><input id="show-password" type="checkbox"> パスワードを表示する</label></li>
+        <li><label><input id="keep" type="checkbox"> ログインしたままにする</label></li>
+        <li><button type="button" id="forgot" class="link" aria-expanded="false" aria-controls="forgot-help">パスワードを忘れた場合</button></li>
+      </ul>
+      <p id="forgot-help" class="notice" hidden>体験用のため、再設定はできません。上に表示している仮のパスワードを入力してください。</p>
+
+      <p id="login-error" class="error" role="alert" hidden></p>
+      <button type="submit" class="primary">ログイン</button>
+    </form>
+
+    <p><a href="index.html">← トップページへ戻る</a></p>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

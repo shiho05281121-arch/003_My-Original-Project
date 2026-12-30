@@ -26,16 +26,15 @@
   });
 
   $('login').addEventListener('click', () => {
+    if (!window.Auth.loggedIn()) {
+      location.href = 'login.html?from=settings';
+      return;
+    }
     try {
-      if (window.Auth.loggedIn()) {
-        window.Auth.logout();
-        showMessage('ログアウトしました。');
-      } else {
-        window.Auth.login();
-        showMessage('ログインしました（体験用）。仮のレシピを元に戻しました。');
-      }
+      window.Auth.logout();
+      showMessage('ログアウトしました。');
     } catch {
-      showMessage('ブラウザの保存が許可されていないため、ログインできません');
+      showMessage('ログアウトできませんでした');
     }
     showLogin();
   });
