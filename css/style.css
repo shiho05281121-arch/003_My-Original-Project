@@ -204,6 +204,23 @@ ol.rows { list-style: decimal; padding-left: 1.4em; }
 .actions .box { min-width: 72px; min-height: 44px; border-radius: 10px; }
 .box.danger { color: #a3261b; }
 
+/* お気に入り・マイページ */
+.favorite { margin-top: 8px; min-height: 44px; padding: 0 20px; border-radius: 10px; }
+.favorite[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.my-categories { margin: 16px 0; padding: 0; border: 0; min-width: 0; }
+.my-categories legend { padding: 0; margin-bottom: 6px; font-weight: bold; }
+.my-categories p { margin: 6px 0 0; }
+.page-title { font-size: 1.4rem; }
+.section-title { font-size: 1.1rem; color: var(--accent); border-bottom: 1px solid var(--line); }
+.category-form { display: flex; gap: 8px; max-width: 480px; }
+.category-form input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.category-form button { padding: 0 20px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-weight: bold; }
+.category { margin: 16px 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.category-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.category-head h3 { margin: 0; font-size: 1rem; overflow-wrap: anywhere; min-width: 0; }
+.box.small { min-height: 40px; padding: 0 12px; border-radius: 10px; }
+.grid .link { display: block; margin: 4px auto 0; min-height: 36px; }
+
 /* パソコン: 写真を中央に3枚並べる */
 @media (min-width: 768px) {
   .featured { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; }

@@ -18,6 +18,13 @@
       <p id="credit" class="credit"></p>
       <h1 id="name"></h1>
       <ul id="tags" class="tags"></ul>
+      <button type="button" id="favorite" class="box favorite" aria-pressed="false"></button>
+      <fieldset class="my-categories">
+        <legend>マイカテゴリに追加</legend>
+        <div id="category-chips" class="chips"></div>
+        <p><a href="mypage.html">マイページでカテゴリを作成・確認する</a></p>
+      </fieldset>
+      <p id="save-error" class="error" role="alert" hidden></p>
       <p><a id="edit-link" hidden>このレシピを編集する</a></p>
       <section id="ingredients-section">
         <h2>材料</h2>
@@ -34,6 +41,7 @@
 
   <script src="js/data.js"></script>
   <script src="js/store.js"></script>
+  <script src="js/mystore.js"></script>
   <script src="js/recipe.js"></script>
 </body>
 </html>

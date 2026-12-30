@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>マイページ｜アプリ名（仮）</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="index.html">アプリ名（仮）</a>
+  </header>
+
+  <main>
+    <h1 class="page-title">マイページ</h1>
+    <p id="message" class="notice" role="status" hidden></p>
+
+    <section>
+      <h2 class="section-title">お気に入り</h2>
+      <ul id="favorites" class="grid"></ul>
+      <p id="no-favorites" hidden>お気に入りはまだありません。レシピの詳細ページで追加できます。</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">マイカテゴリ</h2>
+      <p>自由な名前のカテゴリを作って、レシピを整理できます。レシピは詳細ページから追加します。</p>
+      <form id="category-form" class="category-form" novalidate>
+        <input id="category-name" type="text" maxlength="30" placeholder="例：母に作りたい料理" aria-label="新しいカテゴリ名" aria-describedby="category-error">
+        <button type="submit">作成</button>
+      </form>
+      <p id="category-error" class="error" role="alert" hidden></p>
+      <div id="categories"></div>
+      <p id="no-categories" hidden>カテゴリはまだありません。</p>
+    </section>
+
+    <p><a href="index.html">← トップページへ戻る</a></p>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/mystore.js"></script>
+  <script src="js/mypage.js"></script>
+</body>
+</html>

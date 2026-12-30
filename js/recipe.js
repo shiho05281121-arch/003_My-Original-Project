@@ -42,5 +42,42 @@
     $('edit-link').hidden = false;
   }
 
+  // --- お気に入りとマイカテゴリ ---
+  function save(action) {
+    try {
+      action();
+      $('save-error').hidden = true;
+    } catch {
+      $('save-error').textContent = '保存できませんでした。ブラウザの保存が許可されていない可能性があります';
+      $('save-error').hidden = false;
+    }
+    renderMine();
+  }
+
+  function renderMine() {
+    const { favorites, categories } = window.MyStore.load();
+    const liked = favorites.includes(recipe.id);
+    $('favorite').textContent = liked ? '★ お気に入り登録済み' : '☆ お気に入りに追加';
+    $('favorite').setAttribute('aria-pressed', String(liked));
+    $('category-chips').replaceChildren(...categories.map((category) => {
+      const label = el('label', '');
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.checked = category.recipes.includes(recipe.id);
+      input.addEventListener('change', () => {
+        save(() => window.MyStore.setInCategory(category.id, recipe.id, input.checked));
+      });
+      label.append(input, el('span', category.name));
+      return label;
+    }));
+  }
+
+  $('favorite').addEventListener('click', () => {
+    const liked = window.MyStore.load().favorites.includes(recipe.id);
+    save(() => window.MyStore.setFavorite(recipe.id, !liked));
+  });
+  renderMine();
+  window.addEventListener('pageshow', (e) => { if (e.persisted) renderMine(); });
+
   $('recipe').hidden = false;
 })();
