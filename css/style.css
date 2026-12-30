@@ -126,7 +126,8 @@ a.box { display: flex; align-items: center; justify-content: center; text-decora
 
 /* レシピ一覧: スマートフォンでも2列で見渡せるようにする */
 .grid.compact { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
-.compact span { overflow-wrap: anywhere; }
+.compact li { min-width: 0; }
+.compact span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* 準備中メッセージ */
 .toast {
