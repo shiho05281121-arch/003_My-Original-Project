@@ -230,8 +230,11 @@ ol.rows { list-style: decimal; padding-left: 1.4em; }
 .login .notice { margin-bottom: 16px; }
 .login .notice p { margin: 4px 0; }
 .login-options { margin: -8px 0 16px; padding: 0; }
-.login-options label, .login-options .link { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer; }
+.login-options label { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer; }
 .login-options input { width: 18px; height: 18px; accent-color: var(--accent); }
+.forgot { margin: 20px 0 0; text-align: center; }
+.forgot .link { display: block; margin: 0 auto; }
+#forgot-help { margin: 12px 0 0; }
 
 /* パソコン: 写真を中央に3枚並べる */
 @media (min-width: 768px) {
