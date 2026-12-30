@@ -63,10 +63,21 @@
 
   $('favorite').addEventListener('click', () => {
     const liked = window.MyStore.load().favorites.includes(recipe.id);
+    // お気に入りの登録はログインが必要（解除はログアウト中でもできる）
+    if (!liked && !window.Auth.loggedIn()) {
+      $('login-required').hidden = false;
+      return;
+    }
+    $('login-required').hidden = true;
     save(() => window.MyStore.setFavorite(recipe.id, !liked));
   });
   renderMine();
-  window.addEventListener('pageshow', (e) => { if (e.persisted) renderMine(); });
+  $('login-link').href = `login.html?from=recipe&id=${encodeURIComponent(recipe.id)}`;
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    renderMine();
+    if (window.Auth.loggedIn()) $('login-required').hidden = true;
+  });
 
   $('recipe').hidden = false;
 })();

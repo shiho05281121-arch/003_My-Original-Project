@@ -28,8 +28,12 @@
       showError('ブラウザの保存が許可されていないため、ログインできません');
       return;
     }
-    // 開いた元のページへ戻る（行き先は固定の2つだけ）
-    const from = new URLSearchParams(location.search).get('from');
-    location.href = from === 'settings' ? 'settings.html' : 'index.html';
+    // 開いた元のページへ戻る（行き先はアプリ内の決まったページだけ）
+    const params = new URLSearchParams(location.search);
+    const from = params.get('from');
+    let next = 'index.html';
+    if (from === 'settings') next = 'settings.html';
+    if (from === 'recipe') next = `recipe.html?id=${encodeURIComponent(params.get('id') ?? '')}`;
+    location.href = next;
   });
 })();
