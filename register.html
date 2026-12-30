@@ -12,7 +12,8 @@
   </header>
 
   <main class="detail">
-    <h1>レシピの登録</h1>
+    <h1 id="page-title">レシピの登録</h1>
+    <p id="not-found" hidden>編集できるレシピが見つかりませんでした。<a href="manage.html">一覧へ戻る</a></p>
     <p><span class="req">*</span>のマークは必須項目です。</p>
 
     <form id="register-form" class="form" novalidate>
@@ -28,6 +29,7 @@
       <div class="field">
         <label for="photo">完成料理の写真<sup class="req" aria-hidden="true">*</sup><span class="sr-only">（必須）</span></label>
         <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-error">
+        <p id="photo-hint" hidden>写真を変えない場合は、選び直さなくて大丈夫です。</p>
         <img id="preview" class="detail-photo" alt="選んだ写真" hidden>
         <p id="photo-error" class="error" hidden></p>
       </div>
@@ -73,7 +75,7 @@
       </fieldset>
 
       <p id="form-error" class="error" role="alert" hidden></p>
-      <button type="submit" class="primary">登録する</button>
+      <button type="submit" id="submit" class="primary">登録する</button>
     </form>
 
     <p><a href="index.html">← トップページへ戻る</a></p>

@@ -1,5 +1,5 @@
 (() => {
-  const recipes = window.RecipeStore.all();
+  let recipes = window.RecipeStore.all();
   const $ = (id) => document.getElementById(id);
 
   // 料理写真と料理名のカード。クリックで詳細ページへ移動する。
@@ -128,14 +128,60 @@
     e.currentTarget.setAttribute('aria-expanded', String(open));
   });
 
-  // --- 未実装の機能 ---
+  // --- お知らせ ---
   let timer;
-  document.querySelectorAll('[data-soon]').forEach((button) => {
-    button.addEventListener('click', () => {
-      $('toast').textContent = `「${button.dataset.soon}」は準備中です`;
-      $('toast').classList.add('show');
-      clearTimeout(timer);
-      timer = setTimeout(() => $('toast').classList.remove('show'), 2500);
+  function toast(message) {
+    $('toast').textContent = message;
+    $('toast').classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(() => $('toast').classList.remove('show'), 2500);
+  }
+
+  // --- 体験用のログイン（認証はしない。本物のログインはデータベース導入時に作る） ---
+  const LOGIN_KEY = 'recipe-app.loggedIn';
+  const loggedIn = () => {
+    try {
+      return localStorage.getItem(LOGIN_KEY) === '1';
+    } catch {
+      return false;
+    }
+  };
+  const showLogin = () => { $('login').textContent = loggedIn() ? 'ログアウト' : 'ログイン'; };
+
+  // 表示中の写真と料理名を更新する（選ばれた3件は変えない）
+  function refresh() {
+    recipes = window.RecipeStore.all();
+    featured.querySelectorAll('a').forEach((a) => {
+      const id = new URL(a.href).searchParams.get('id');
+      const recipe = recipes.find((r) => r.id === id);
+      if (!recipe) return;
+      a.querySelector('img').src = recipe.photo;
+      a.querySelector('span').textContent = recipe.name;
     });
+    search();
+  }
+
+  $('login').addEventListener('click', () => {
+    try {
+      if (loggedIn()) {
+        localStorage.removeItem(LOGIN_KEY);
+        toast('ログアウトしました');
+      } else {
+        window.RecipeStore.resetDemo(); // ログインすると仮のレシピが元に戻る
+        localStorage.setItem(LOGIN_KEY, '1');
+        refresh();
+        toast('ログインしました（体験用）。仮のレシピを元に戻しました');
+      }
+    } catch {
+      toast('ブラウザの保存が許可されていないため、ログインできません');
+    }
+    showLogin();
+  });
+  showLogin();
+  window.addEventListener('pageshow', showLogin);
+
+  // --- 未実装の機能 ---
+  document.querySelectorAll('[data-soon]').forEach((button) => {
+    button.addEventListener('click', () => toast(`「${button.dataset.soon}」は準備中です`));
   });
 })();

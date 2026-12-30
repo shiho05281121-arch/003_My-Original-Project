@@ -34,7 +34,13 @@
     link.rel = 'noopener';
     $('credit').append(link);
   }
-  $('registered').hidden = !params.has('new');
+  if (params.has('updated')) $('registered').textContent = '変更を保存しました。';
+  $('registered').hidden = !params.has('new') && !params.has('updated');
+
+  if (window.RecipeStore.own().some((r) => r.id === recipe.id)) {
+    $('edit-link').href = `register.html?id=${encodeURIComponent(recipe.id)}`;
+    $('edit-link').hidden = false;
+  }
 
   $('recipe').hidden = false;
 })();

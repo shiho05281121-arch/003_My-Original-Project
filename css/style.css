@@ -195,6 +195,15 @@ ol.rows { list-style: decimal; padding-left: 1.4em; }
 .primary { width: 100%; min-height: 52px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-weight: bold; }
 .notice { padding: 8px 12px; background: var(--surface); border: 1px solid var(--accent); border-radius: 6px; }
 
+/* レシピの編集・削除 */
+.own-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.own-recipe { display: flex; flex: 1 1 220px; min-width: 0; align-items: center; gap: 12px; font-weight: bold; text-decoration: none; }
+.own-recipe img { flex: none; width: 88px; height: 66px; object-fit: cover; border-radius: 6px; }
+.own-recipe span { overflow-wrap: anywhere; }
+.actions { display: flex; gap: 8px; margin-left: auto; }
+.actions .box { min-width: 72px; min-height: 44px; border-radius: 10px; }
+.box.danger { color: #a3261b; }
+
 /* パソコン: 写真を中央に3枚並べる */
 @media (min-width: 768px) {
   .featured { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; }

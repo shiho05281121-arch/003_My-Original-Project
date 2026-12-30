@@ -3,6 +3,9 @@
   const MAX_EDGE = 960;
   const $ = (id) => document.getElementById(id);
   const form = $('register-form');
+  // URLに id があれば編集、なければ新規登録
+  const editId = new URLSearchParams(location.search).get('id');
+  const original = editId ? window.RecipeStore.own().find((r) => r.id === editId) : null;
   let photo = '';       // 縮小済みの写真（data URL）
   let photoRequest = 0; // 写真を選び直したとき、古い読み込み結果を捨てる
   let dirty = false;
@@ -47,8 +50,35 @@
   const addStep = () => addRow('step-rows', [input('作り方', '例：野菜を食べやすい大きさに切る。', 'textarea')]);
   $('add-ingredient').addEventListener('click', () => addIngredient().focus());
   $('add-step').addEventListener('click', () => addStep().focus());
-  addIngredient();
-  addStep();
+
+  function showPhoto(src) {
+    photo = src;
+    $('preview').src = src;
+    $('preview').hidden = false;
+  }
+
+  // --- 編集する内容を入力欄に入れる ---
+  if (original) {
+    document.title = 'レシピの編集｜アプリ名（仮）';
+    $('page-title').textContent = 'レシピの編集';
+    $('submit').textContent = '変更を保存する';
+    $('photo-hint').hidden = false;
+    for (const key of ['type', 'genre', 'level']) form.elements[key].value = original[key];
+    $('name').value = original.name;
+    showPhoto(original.photo);
+    for (const [name, amount] of original.ingredients) {
+      const first = addIngredient();
+      first.value = name;
+      first.nextElementSibling.value = amount;
+    }
+    for (const step of original.steps) addStep().value = step;
+  } else if (editId) {
+    $('page-title').textContent = 'レシピの編集';
+    $('not-found').hidden = false;
+    form.hidden = true;
+  }
+  if (!$('ingredient-rows').children.length) addIngredient();
+  if (!$('step-rows').children.length) addStep();
 
   // --- 写真 ---
   // 保存容量を抑えるため、長い辺を960pxまで縮小してJPEGにする
@@ -78,21 +108,25 @@
     photo = '';
     $('preview').hidden = true;
     showError('photo-error', '');
-    if (!file) return;
+    // 編集中は、選び直しをやめた・失敗した場合に元の写真へ戻す
+    const restore = () => { if (original) showPhoto(original.photo); };
+    if (!file) return restore();
 
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
       showError('photo-error', 'JPEG・PNG・WebP の写真を選んでください');
+      restore();
     } else if (file.size > MAX_FILE_SIZE) {
       showError('photo-error', '10MB以下の写真を選んでください');
+      restore();
     } else {
       try {
         const result = await shrink(file);
         if (request !== photoRequest) return;
-        photo = result;
-        $('preview').src = photo;
-        $('preview').hidden = false;
+        showPhoto(result);
       } catch {
-        if (request === photoRequest) showError('photo-error', '写真を読み込めませんでした。別の写真を選んでください');
+        if (request !== photoRequest) return;
+        showError('photo-error', '写真を読み込めませんでした。別の写真を選んでください');
+        restore();
       }
     }
   });
@@ -103,6 +137,7 @@
     if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.preventDefault();
   });
   form.addEventListener('input', () => { dirty = true; });
+  form.addEventListener('click', (e) => { if (e.target.closest('.remove, #add-ingredient, #add-step')) dirty = true; });
   window.addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
 
   form.addEventListener('submit', (e) => {
@@ -135,7 +170,7 @@
 
     const values = (row) => [...row.querySelectorAll('input, textarea')].map((el) => el.value.trim());
     const recipe = {
-      id: `user-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+      id: original ? original.id : `user-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
       name,
       photo,
       type: data.get('type'),
@@ -153,12 +188,12 @@
     }
 
     try {
-      window.RecipeStore.add(recipe);
+      window.RecipeStore[original ? 'update' : 'add'](recipe);
     } catch {
-      showError('form-error', '保存できませんでした。ブラウザの保存容量がいっぱいか、保存が許可されていない可能性があります');
+      showError('form-error', '保存できませんでした。ブラウザの保存容量がいっぱいか、保存が許可されていないか、このレシピが削除された可能性があります');
       return;
     }
     dirty = false;
-    location.href = `recipe.html?id=${recipe.id}&new=1`;
+    location.href = `recipe.html?id=${recipe.id}&${original ? 'updated' : 'new'}=1`;
   });
 })();

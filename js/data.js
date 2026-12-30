@@ -67,3 +67,19 @@ window.RECIPES = [
     credit: { author: 'Auctor quaerendae', license: 'CC BY-SA 4.0', url: COMMONS + 'File:020260403_Zest_for_Rebellion.jpg' },
   },
 ];
+
+// 編集・削除を試すための仮のレシピ。最初の1回だけ「自分で登録したレシピ」として保存する。
+window.DEMO_RECIPES = [
+  {
+    id: 'demo-yakisoba', name: '焼きそば', photo: 'images/yakisoba.jpg',
+    type: '食事', genre: '中華', level: '初級',
+    ingredients: [['焼きそば麺', '2玉'], ['豚こま切れ肉', '100g'], ['キャベツ', '3枚'], ['にんじん', '1/3本'], ['焼きそばソース', '大さじ4']],
+    steps: ['肉と野菜を食べやすい大きさに切る。', 'フライパンで肉と野菜を炒める。', '麺と水少々を加えてほぐし、ソースをからめる。'],
+  },
+  {
+    id: 'demo-spicerice', name: 'チキンのスパイスごはん', photo: 'images/spicerice.jpg',
+    type: '食事', genre: '', level: '中級',
+    ingredients: [['米', '2合'], ['鶏もも肉', '250g'], ['玉ねぎ', '1個'], ['カレー粉', '大さじ1'], ['塩', '小さじ1']],
+    steps: ['鶏肉にカレー粉と塩をもみ込む。', '玉ねぎと鶏肉を炒める。', '研いだ米と水を加えて炊飯器で炊く。'],
+  },
+];
