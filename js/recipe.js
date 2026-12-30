@@ -42,7 +42,7 @@
     $('edit-link').hidden = false;
   }
 
-  // --- お気に入りとマイカテゴリ ---
+  // --- お気に入り（マイカテゴリへの追加はマイページで行う） ---
   function save(action) {
     try {
       action();
@@ -55,21 +55,10 @@
   }
 
   function renderMine() {
-    const { favorites, categories } = window.MyStore.load();
+    const { favorites } = window.MyStore.load();
     const liked = favorites.includes(recipe.id);
     $('favorite').textContent = liked ? '★ お気に入り登録済み' : '☆ お気に入りに追加';
     $('favorite').setAttribute('aria-pressed', String(liked));
-    $('category-chips').replaceChildren(...categories.map((category) => {
-      const label = el('label', '');
-      const input = document.createElement('input');
-      input.type = 'checkbox';
-      input.checked = category.recipes.includes(recipe.id);
-      input.addEventListener('change', () => {
-        save(() => window.MyStore.setInCategory(category.id, recipe.id, input.checked));
-      });
-      label.append(input, el('span', category.name));
-      return label;
-    }));
   }
 
   $('favorite').addEventListener('click', () => {
