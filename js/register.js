@@ -31,6 +31,11 @@
       li.remove();
       dirty = true;
     });
+    // 1行目は必須のため削除できない（追加した行は任意）
+    if (!$(list).children.length) {
+      remove.style.visibility = 'hidden';
+      fields.forEach((field) => field.setAttribute('aria-required', 'true'));
+    }
     const body = document.createElement('div');
     body.append(...fields);
     li.append(body, remove);
@@ -38,7 +43,7 @@
     return fields[0];
   }
 
-  const addIngredient = () => addRow('ingredient-rows', [input('材料名', '材料（例：卵）'), input('分量', '分量（例：2個）')]);
+  const addIngredient = () => addRow('ingredient-rows', [input('材料名', '材料（例：卵）'), input('分量', '例：2個')]);
   const addStep = () => addRow('step-rows', [input('作り方', '例：野菜を食べやすい大きさに切る。', 'textarea')]);
   $('add-ingredient').addEventListener('click', () => addIngredient().focus());
   $('add-step').addEventListener('click', () => addStep().focus());
@@ -108,12 +113,20 @@
     showError('type-error', data.get('type') ? '' : '食事かスイーツを選んでください');
     if (!photo && $('photo-error').hidden) showError('photo-error', '完成した料理の写真を選んでください');
     showError('name-error', name ? '' : '料理名を入力してください');
+    const firstIngredient = [...$('ingredient-rows').querySelector('li').querySelectorAll('input')];
+    const emptyIngredient = firstIngredient.find((el) => !el.value.trim());
+    const firstStep = $('step-rows').querySelector('textarea');
+    const emptyStep = !firstStep.value.trim();
+    showError('ingredient-error', emptyIngredient ? '1つ目の材料名と分量を入力してください' : '');
+    showError('step-error', emptyStep ? '1つ目の作り方を入力してください' : '');
     showError('form-error', '');
 
     const invalid = [
       !data.get('type') && form.querySelector('input[name="type"]'),
       !photo && $('photo'),
       !name && $('name'),
+      emptyIngredient,
+      emptyStep && firstStep,
     ].find(Boolean);
     if (invalid) {
       invalid.focus();

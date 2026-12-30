@@ -13,11 +13,11 @@
 
   <main class="detail">
     <h1>レシピの登録</h1>
-    <p><span class="badge">必須</span>の3つだけで登録できます。ほかは、あとで書きたいところだけでだいじょうぶです。</p>
+    <p><span class="req">*</span>のマークは必須項目です。</p>
 
     <form id="register-form" class="form" novalidate>
       <fieldset class="field" aria-describedby="type-error">
-        <legend>種類 <span class="badge">必須</span></legend>
+        <legend>種類<sup class="req" aria-hidden="true">*</sup><span class="sr-only">（必須）</span></legend>
         <div class="chips">
           <label><input type="radio" name="type" value="食事"><span>食事</span></label>
           <label><input type="radio" name="type" value="スイーツ"><span>スイーツ</span></label>
@@ -26,14 +26,14 @@
       </fieldset>
 
       <div class="field">
-        <label for="photo">完成料理の写真 <span class="badge">必須</span></label>
+        <label for="photo">完成料理の写真<sup class="req" aria-hidden="true">*</sup><span class="sr-only">（必須）</span></label>
         <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-error">
         <img id="preview" class="detail-photo" alt="選んだ写真" hidden>
         <p id="photo-error" class="error" hidden></p>
       </div>
 
       <div class="field">
-        <label for="name">料理名 <span class="badge">必須</span></label>
+        <label for="name">料理名<sup class="req" aria-hidden="true">*</sup><span class="sr-only">（必須）</span></label>
         <input id="name" type="text" maxlength="40" placeholder="例：肉じゃが" aria-describedby="name-error">
         <p id="name-error" class="error" hidden></p>
       </div>
@@ -58,15 +58,17 @@
         </div>
       </fieldset>
 
-      <fieldset class="field">
-        <legend>材料と分量（任意）</legend>
-        <ul id="ingredient-rows" class="rows"></ul>
+      <fieldset class="field" aria-describedby="ingredient-error">
+        <legend>材料と分量<sup class="req" aria-hidden="true">*</sup><span class="sr-only">（必須）</span></legend>
+        <ol id="ingredient-rows" class="rows"></ol>
+        <p id="ingredient-error" class="error" hidden></p>
         <button type="button" id="add-ingredient" class="box">＋ 材料を追加</button>
       </fieldset>
 
-      <fieldset class="field">
-        <legend>作り方（任意）</legend>
+      <fieldset class="field" aria-describedby="step-error">
+        <legend>作り方<sup class="req" aria-hidden="true">*</sup><span class="sr-only">（必須）</span></legend>
         <ol id="step-rows" class="rows"></ol>
+        <p id="step-error" class="error" hidden></p>
         <button type="button" id="add-step" class="box">＋ 工程を追加</button>
       </fieldset>
 
