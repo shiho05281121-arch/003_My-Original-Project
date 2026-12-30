@@ -124,6 +124,10 @@ a.box { display: flex; align-items: center; justify-content: center; text-decora
 .results h2 { font-size: 1rem; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
 
+/* レシピ一覧: スマートフォンでも2列で見渡せるようにする */
+.grid.compact { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.compact span { overflow-wrap: anywhere; }
+
 /* 準備中メッセージ */
 .toast {
   position: fixed;
